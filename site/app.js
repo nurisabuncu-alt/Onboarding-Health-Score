@@ -1746,6 +1746,11 @@ function applyTamAccount(item, phaseId, metricId, account) {
 // No IHS account for this customer: mark the metric Not Applicable so it drops out of the score.
 function applyTamNotApplicable(item, phaseId, metricId) {
   const answer = answerFor(item, phaseId, metricId);
+  // Keep a score that is already entered. The IHS snapshot can lag behind the IHS page, so a missing account is not proof of no data.
+  if (!answer.na && answer.score != null) {
+    setHubspotPick(metricId, `<p class="hint">${esc(item.name)} is not in the IHS list yet. The score already entered is kept.</p>`);
+    return;
+  }
   answer.na = true;
   answer.score = null;
   answer.raw = "";
