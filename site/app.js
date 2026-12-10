@@ -781,8 +781,14 @@ const AI_CUSTOMERS = [
   { name: "shipstow", eligible: false, signed: false, activated: false, using: false }
 ];
 
+// The daily sync writes the sheet into ai-snapshot.js. Until that exists, the built-in list is used.
+function aiCustomers() {
+  const snapshot = window.AI_SNAPSHOT;
+  return snapshot && Array.isArray(snapshot.customers) && snapshot.customers.length ? snapshot.customers : AI_CUSTOMERS;
+}
+
 function aiRecord(name) {
-  const hits = AI_CUSTOMERS.filter((row) => namesMatch(name, row.name));
+  const hits = aiCustomers().filter((row) => namesMatch(name, row.name));
   if (!hits.length) return null;
   const folded = foldName(name);
   hits.sort((a, b) => {
