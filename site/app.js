@@ -653,14 +653,20 @@ function foldName(value) {
 }
 
 function namesMatch(customer, listed) {
-  const left = foldName(customer);
-  const right = foldName(listed);
+  // Spaces are ignored, so "Team 1 Supplier" and "Team1 Supplier" match.
+  const spacedLeft = foldName(customer);
+  const spacedRight = foldName(listed);
+  const left = spacedLeft.replace(/ /g, "");
+  const right = spacedRight.replace(/ /g, "");
   if (!left || !right || left.length < 3 || right.length < 3) return false;
   if (left === right) return true;
-  const shorter = left.length <= right.length ? left : right;
-  const longer = left.length <= right.length ? right : left;
+  const leftIsShorter = left.length <= right.length;
+  const shorter = leftIsShorter ? left : right;
+  const longer = leftIsShorter ? right : left;
   if (shorter.length >= 8 && longer.includes(shorter)) return true;
-  if (longer.startsWith(`${shorter} `)) return true;
+  const spacedShorter = leftIsShorter ? spacedLeft : spacedRight;
+  const spacedLonger = leftIsShorter ? spacedRight : spacedLeft;
+  if (spacedLonger.startsWith(`${spacedShorter} `)) return true;
   let shared = 0;
   while (shared < left.length && shared < right.length && left[shared] === right[shared]) shared += 1;
   const restLeft = left.slice(shared);
