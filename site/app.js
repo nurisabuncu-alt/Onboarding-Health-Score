@@ -1764,13 +1764,41 @@ function applyTamNotApplicable(item, phaseId, metricId) {
   render(false);
 }
 
-function checkTam(metricId) {
+// Reads the public IHS page in the browser, so new accounts show up without waiting for the sync.
+// Falls back to the last synced copy if the page cannot be read.
+const IHS_PAGE_URL = "https://onurarpaci-logiwa.github.io/tam-technical-health-score/index.html";
+const IHS_DATA_MARKER = 'id="tam-data">';
+
+async function liveTamAccounts() {
+  try {
+    const res = await fetch(IHS_PAGE_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error(`IHS page returned ${res.status}`);
+    const html = await res.text();
+    const start = html.indexOf(IHS_DATA_MARKER);
+    if (start < 0) throw new Error("IHS data block not found");
+    const from = start + IHS_DATA_MARKER.length;
+    const data = JSON.parse(html.slice(from, html.indexOf("</script>", from)));
+    const accounts = (data.accounts || [])
+      .filter((account) => account.health_score != null && String(account.customer_name || "").trim())
+      .map((account) => ({
+        name: String(account.customer_name).trim(),
+        score: Number(account.health_score),
+        status: account.status || "",
+        coverage: account.coverage_pct ?? null
+      }));
+    if (accounts.length) return accounts;
+  } catch (err) { /* fall back to the synced copy below */ }
+  return tamAccounts();
+}
+
+async function checkTam(metricId) {
   const found = currentCustomer();
   if (!found || !found.phase) return;
   const { item, phase } = found;
-  const accounts = tamAccounts();
+  setHubspotPick(metricId, `<p class="hint">Checking the IHS score…</p>`);
+  const accounts = await liveTamAccounts();
   if (!accounts.length) {
-    setHubspotPick(metricId, `<p class="hint">The IHS score is not synced yet. Run the IHS sync in GitHub, then try again.</p>`);
+    setHubspotPick(metricId, `<p class="hint">The IHS score could not be read. Try again in a moment.</p>`);
     return;
   }
   const key = compactName(item.name);
