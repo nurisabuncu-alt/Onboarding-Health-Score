@@ -1132,7 +1132,7 @@ function handleCredential(response) {
 }
 
 function gateView() {
-  return `<header class="app-header"><div class="header-inner header-row"><div><p class="eyebrow">Professional Services</p><h1>Onboarding Health Score</h1></div></div></header>
+  return `<header class="app-header"><div class="header-inner header-row"><div class="header-brand"><div class="brand-bar"><img class="brand-logo" src="logiwa-logo.png" alt="Logiwa" /><p class="eyebrow">Professional Services</p></div><h1>Onboarding Health Score</h1></div></div></header>
     <main class="wrap"><section class="card gate-card">
       <h2>Sign in</h2>
       <p class="muted">Use your ${esc(AUTH.domain)} Google account to open the health scores.</p>
@@ -2097,7 +2097,7 @@ function railHtml(item, phase, result) {
 }
 
 function shell(lede) {
-  return `<header class="app-header"><div class="header-inner header-row"><div><p class="eyebrow">Professional Services</p><h1>Onboarding Health Score</h1><p class="lede">${esc(lede)}</p></div><div class="header-actions"><a class="btn" href="#/">Dashboard</a><a class="btn primary" href="#/new">New customer</a><button class="btn" data-action="export">Export</button><label class="btn file-btn">Import JSON<input id="import-file" type="file" accept="application/json" /></label><button class="btn" data-action="sign-out">Sign out</button></div></div></header>`;
+  return `<header class="app-header"><div class="header-inner header-row"><div class="header-brand"><div class="brand-bar"><img class="brand-logo" src="logiwa-logo.png" alt="Logiwa" /><p class="eyebrow">Professional Services</p></div><h1>Onboarding Health Score</h1><p class="lede">${esc(lede)}</p></div><div class="header-actions"><a class="btn" href="#/">Dashboard</a><a class="btn primary" href="#/new">New customer</a><button class="btn" data-action="export">Export</button><label class="btn file-btn">Import JSON<input id="import-file" type="file" accept="application/json" /></label><button class="btn" data-action="sign-out">Sign out</button></div></div></header>`;
 }
 
 function touch(item, phaseId) {

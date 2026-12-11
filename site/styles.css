@@ -33,6 +33,16 @@ h1, h2, h3, p { margin: 0; }
   padding: 22px 28px 18px;
 }
 .header-inner, .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+.brand-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.brand-logo {
+  height: 34px;
+  width: auto;
+  display: block;
+  background: #ffffff;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+.brand-bar .eyebrow { margin: 0; }
 .eyebrow {
   margin: 0 0 4px;
   color: #b7c4bc;
